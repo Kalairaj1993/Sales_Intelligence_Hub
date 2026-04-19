@@ -16,6 +16,17 @@ The project simulates a **real-world company dashboard** where:
 This project demonstrates **Database + SQL + Python + Data Analytics + Dashboard skills**.
 
 ---
+## ✨ Features
+
+• Secure Login System (Role Based Access)  
+• Branch-wise Data Filtering  
+• Automated Pending Amount Trigger  
+• Real-time SQL Analytics  
+• Interactive Charts using Plotly  
+• Clean Streamlit Dashboard UI  
+• End-to-End Data Pipeline (MySQL → Python → Dashboard)
+
+---
 
 ## 🧰 Tech Stack
 
@@ -74,14 +85,15 @@ Stores product catalog.
 
 Stores all sales transactions.
 
-| Column       | Type     |
-| ------------ | -------- |
-| sale_id      | INT (PK) |
-| product_id   | INT      |
-| branch_id    | INT      |
-| quantity     | INT      |
-| total_amount | DECIMAL  |
-| sale_date    | DATE     |
+| Column         | Type     |
+|----------------|----------|
+| sale_id        | INT (PK) |
+| product_id     | INT |
+| branch_id      | INT |
+| quantity       | INT |
+| total_amount   | DECIMAL |
+| pending_amount | DECIMAL |
+| sale_date      | DATE |
 
 ---
 
@@ -129,112 +141,116 @@ Includes realistic data for:
 
 ## 🧠 15 SQL Analytical Queries
 
-### 1 Total Sales
+### 1. Total Revenue
 
 ```sql
-SELECT SUM(gross_sales) FROM customer_sales;
+SELECT SUM(total_amount) AS total_revenue FROM sales;
 ```
 
-### 2 Total Received
+### 2. Total Amount Received
 
 ```sql
-SELECT SUM(received_amount) FROM customer_sales;
+SELECT SUM(amount_paid) AS total_received FROM payments;
 ```
 
-### 3 Total Pending
+### 3. Total Pending Amount
 
 ```sql
-SELECT SUM(pending_amount) FROM customer_sales;
+SELECT SUM(pending_amount) AS total_pending FROM sales;
 ```
 
-### 4 Branch Wise Sales
+### 4. Branch Wise Revenue
 
 ```sql
-SELECT branch_id, SUM(gross_sales)
-FROM customer_sales
+SELECT branch_id, SUM(total_amount) revenue
+FROM sales
 GROUP BY branch_id;
 ```
 
-### 5 Monthly Sales
+### 5. Monthly Sales Trend
 
 ```sql
-SELECT DATE_TRUNC('month', date), SUM(gross_sales)
-FROM customer_sales
-GROUP BY 1;
+SELECT DATE_FORMAT(sale_date,'%Y-%m') month,
+SUM(total_amount)
+FROM sales
+GROUP BY month;
 ```
 
-### 6 Top Selling Products
+### 6. Top Selling Products
 
 ```sql
-SELECT product_name, SUM(gross_sales)
-FROM customer_sales
-GROUP BY product_name
-ORDER BY 2 DESC LIMIT 5;
+SELECT p.product_name, SUM(s.total_amount) revenue
+FROM sales s
+JOIN products p ON s.product_id=p.product_id
+GROUP BY p.product_name
+ORDER BY revenue DESC LIMIT 5;
 ```
 
-### 7 High Pending Customers
+### 7. Highest Pending Sales
 
 ```sql
-SELECT name, pending_amount
-FROM customer_sales
-WHERE pending_amount > 5000;
+SELECT sale_id, pending_amount
+FROM sales
+ORDER BY pending_amount DESC LIMIT 5;
 ```
 
-### 8 Payment Method Usage
+### 8. Payment Method Summary
 
 ```sql
-SELECT payment_method, SUM(payment_amount)
-FROM payment_splits
+SELECT payment_method, SUM(amount_paid)
+FROM payments
 GROUP BY payment_method;
 ```
 
-### 9 Closed Sales Count
+### 9. Fully Paid Sales Count
 
 ```sql
-SELECT COUNT(*) FROM customer_sales WHERE status='Close';
+SELECT COUNT(*) FROM sales WHERE pending_amount=0;
 ```
 
-### 10 Open Sales Count
+### 10. Pending Sales Count
 
 ```sql
-SELECT COUNT(*) FROM customer_sales WHERE status='Open';
+SELECT COUNT(*) FROM sales WHERE pending_amount>0;
 ```
 
-### 11 Average Sale Value
+### 11. Average Sale Value
 
 ```sql
-SELECT AVG(gross_sales) FROM customer_sales;
+SELECT AVG(total_amount) FROM sales;
 ```
 
-### 12 Highest Single Sale
+### 12. Highest Single Sale
 
 ```sql
-SELECT MAX(gross_sales) FROM customer_sales;
+SELECT MAX(total_amount) FROM sales;
 ```
 
-### 13 Branch Pending Summary
+### 13. Branch Pending Summary
 
 ```sql
 SELECT branch_id, SUM(pending_amount)
-FROM customer_sales
+FROM sales
 GROUP BY branch_id;
 ```
 
-### 14 Sales Count per Branch
+### 14. Sales Count per Branch
 
 ```sql
 SELECT branch_id, COUNT(*)
-FROM customer_sales
+FROM sales
 GROUP BY branch_id;
 ```
 
-### 15 Payments Per Month
+### 15. Payments Per Month
 
 ```sql
-SELECT DATE_TRUNC('month', payment_date), SUM(payment_amount)
-FROM payment_splits
-GROUP BY 1;
+SELECT DATE_FORMAT(payment_date,'%Y-%m') month,
+SUM(amount_paid)
+FROM payments
+GROUP BY month;
 ```
+
 ---
 
 ## 🔌 Python–MySQL Connection
@@ -288,11 +304,19 @@ streamlit run app.py
 ```
 
 ---
+## 🔑 Demo Login Credentials
 
-## 📷 Dashboard Preview
+| Role | Username | Password |
+|------|----------|----------|
+| Super Admin | admin | admin123 |
+| Branch Admin | branch1 | branch123 |
+
+---
+
+## 📷 Dashboard Screenshots
 
 <img width="1885" height="857" alt="image" src="https://github.com/user-attachments/assets/13377584-efde-43c3-9c31-3335cbad46bb" />
-
+Main analytics dashboard showing KPIs, trends and payment distribution.
 ---
 
 ## 🎯 Learning Outcomes
@@ -328,6 +352,25 @@ Sales-Intelligence-Hub/
 └── docs/
     └── Project_Documentation.ppt
 ```
+---
+## ⭐ Key Highlights
+
+This project demonstrates:
+
+* Role-based data filtering (Super Admin vs Branch Admin)
+* Real-time SQL analytics inside Streamlit
+* Automated financial consistency using MySQL Trigger
+* End-to-End Data Pipeline (DB → Python → Dashboard)
+
+---
+## 🚀 Future Improvements
+
+• Deploy dashboard on Streamlit Cloud / Render  
+• Add export to Excel/PDF reports  
+• Add customer analytics module  
+• Add forecasting using Machine Learning  
+• Implement password hashing & authentication security
+
 ---
 
 ## 👨‍💻 Author
