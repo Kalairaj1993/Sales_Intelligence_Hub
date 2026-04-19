@@ -310,6 +310,7 @@ This project proves skills in:
 ---
 
 ## Project Folder Structure 📁
+```bash
 Sales-Intelligence-Hub/
 │
 ├── app.py
@@ -326,7 +327,7 @@ Sales-Intelligence-Hub/
 ├── README.md
 └── docs/
     └── Project_Documentation.ppt
-
+```
 ---
 
 ## 👨‍💻 Author
