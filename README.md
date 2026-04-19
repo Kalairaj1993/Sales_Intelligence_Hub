@@ -309,6 +309,26 @@ This project proves skills in:
 
 ---
 
+## Project Folder Structure 📁
+Sales-Intelligence-Hub/
+│
+├── app.py
+├── dashboard.py
+├── db.py
+├── sales_service.py
+├── queries.py
+│
+├── database_schema.sql
+├── triggers.sql
+├── sample_data.sql
+├── analytical_queries.sql
+│
+├── README.md
+└── docs/
+    └── Project_Documentation.ppt
+
+---
+
 ## 👨‍💻 Author
 
 **Kalairaj K**
