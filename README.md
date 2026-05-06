@@ -24,7 +24,7 @@ This project demonstrates **Database + SQL + Python + Data Analytics + Dashboard
 • Real-time SQL Analytics  
 • Interactive Charts using Plotly  
 • Clean Streamlit Dashboard UI  
-• End-to-End Data Pipeline (MySQL → Python → Dashboard)
+• End-to-End Data Pipeline (PostgreSQL → Python → Dashboard)
 
 ---
 
@@ -37,7 +37,7 @@ This project demonstrates **Database + SQL + Python + Data Analytics + Dashboard
 | Data Analysis | Pandas                 |
 | Visualization | Plotly                 |
 | Dashboard     | Streamlit              |
-| Connector     | mysql-connector-python |
+| Connector     | psycopg2               |
 
 ---
 
@@ -253,19 +253,19 @@ GROUP BY month;
 
 ---
 
-## 🔌 Python–MySQL Connection
+## 🔌 Python – PostgreSQL Connection
 
 ```python
-import mysql.connector
+import psycopg2
 
-conn = mysql.connector.connect(
-    host="localhost",
-    user="root",
-    password="root",
-    database="sales_db"
-)
-
-cursor = conn.cursor()
+def get_connection():
+    return psycopg2.connect(
+        host="localhost",
+        database="sales_management",
+        user="postgres",
+        password="your_password",
+        port="5432"
+    )
 ```
 
 ---
@@ -294,7 +294,7 @@ cursor = conn.cursor()
 ### 1️⃣ Install Requirements
 
 ```bash
-pip install streamlit pandas plotly mysql-connector-python
+pip install streamlit pandas plotly psycopg2-binary
 ```
 
 ### 2️⃣ Run App
@@ -343,10 +343,6 @@ Sales-Intelligence-Hub/
 ├── sales_service.py
 ├── queries.py
 │
-├── database_schema.sql
-├── triggers.sql
-├── sample_data.sql
-├── analytical_queries.sql
 │
 ├── README.md
 └── docs/
